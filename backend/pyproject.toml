@@ -1,0 +1,11 @@
+[project]
+name = "subhub-oss-backend"
+version = "0.1.0"
+description = "Self-hosted personal subscription ledger (MIT)"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]

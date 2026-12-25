@@ -1,0 +1,327 @@
+.pager {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  align-self: center;
+  justify-self: center;
+  height: 32px;
+  max-width: calc(100% - 16px);
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  flex-shrink: 0;
+  user-select: none;
+  touch-action: none;
+}
+
+.arrowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.arrowBtn:hover:not(:disabled) {
+  color: var(--color-ink);
+  background: var(--color-bg-alt);
+  border-color: var(--color-border-light);
+}
+
+.arrowBtn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.arrowBtn:focus-visible,
+.dotBtn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  cursor: grab;
+}
+
+.dotsCompact {
+  gap: 1px;
+}
+
+.dots:active,
+.scrubber:active {
+  cursor: grabbing;
+}
+
+.dotBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dotBtnCompact {
+  width: 14px;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink-muted) 40%, transparent);
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.dotActive {
+  width: 16px;
+  background: var(--color-ink);
+}
+
+.dotBtnCompact .dotActive {
+  width: 12px;
+}
+
+.scrubber {
+  display: inline-flex;
+  align-items: center;
+  width: 88px;
+  height: 28px;
+  padding: 0 4px;
+  cursor: grab;
+}
+
+.scrubberTrack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink-muted) 28%, transparent);
+}
+
+.scrubberThumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  transform: translate(-50%, -50%);
+  transition: left 140ms ease;
+}
+
+.counter {
+  min-width: 44px;
+  padding: 0 4px 0 6px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pagerMinimal {
+  height: 32px;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+
+.pagerMinimal .counter {
+  min-width: 52px;
+  padding: 0 6px;
+}
+
+.pagerButtons {
+  height: 32px;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  touch-action: manipulation;
+}
+
+.pageTextBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.pageTextBtn:hover:not(:disabled) {
+  color: var(--color-ink);
+  background: var(--color-bg-alt);
+  border-color: var(--color-border);
+}
+
+.pageTextBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pageTextBtn:focus-visible,
+.pageNumBtn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+.pageNumbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pageNumBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.pageNumBtn:hover:not(:disabled) {
+  color: var(--color-ink);
+  background: var(--color-bg-alt);
+  border-color: var(--color-border-light);
+}
+
+.pageNumBtnActive {
+  color: var(--color-ink);
+  background: var(--color-bg-alt);
+  border-color: var(--color-border);
+  font-weight: 700;
+}
+
+:global(html[data-commerce-theme="dark"]) .pagerButtons,
+:global(html[data-submate-theme="dark"]) .pagerButtons,
+:global(html[data-commerce-theme="dark"]) .pagerMinimal,
+:global(html[data-submate-theme="dark"]) .pagerMinimal {
+  border-color: transparent;
+  background: transparent;
+}
+
+:global(html[data-commerce-theme="dark"]) .pageTextBtn,
+:global(html[data-submate-theme="dark"]) .pageTextBtn {
+  border-color: rgba(var(--tone-rgb-f4f6f8), 0.12);
+  color: var(--color-ink-muted);
+}
+
+:global(html[data-commerce-theme="dark"]) .pageTextBtn:hover:not(:disabled),
+:global(html[data-submate-theme="dark"]) .pageTextBtn:hover:not(:disabled) {
+  background: rgba(var(--tone-rgb-f4f6f8), 0.06);
+  border-color: rgba(var(--tone-rgb-f4f6f8), 0.24);
+  color: var(--tone-hex-f4f6f8);
+}
+
+:global(html[data-commerce-theme="dark"]) .pageNumBtn:hover:not(:disabled),
+:global(html[data-submate-theme="dark"]) .pageNumBtn:hover:not(:disabled) {
+  color: var(--tone-hex-f4f6f8);
+  background: rgba(var(--tone-rgb-f4f6f8), 0.06);
+  border-color: rgba(var(--tone-rgb-f4f6f8), 0.16);
+}
+
+:global(html[data-commerce-theme="dark"]) .pageNumBtnActive,
+:global(html[data-submate-theme="dark"]) .pageNumBtnActive {
+  color: var(--tone-hex-f4f6f8);
+  background: rgba(var(--tone-rgb-f4f6f8), 0.09);
+  border-color: rgba(var(--tone-rgb-f4f6f8), 0.28);
+}
+
+:global(html[data-commerce-theme="dark"]) .dotActive,
+:global(html[data-submate-theme="dark"]) .dotActive,
+:global(html[data-commerce-theme="dark"]) .scrubberThumb,
+:global(html[data-submate-theme="dark"]) .scrubberThumb {
+  background: var(--tone-hex-f4f6f8);
+}
+
+@media (max-width: 767px) {
+  .pager,
+  .pagerButtons {
+    height: 38px;
+  }
+  .pagerMinimal {
+    height: 40px;
+    gap: 8px;
+  }
+  .pagerMinimal .arrowBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+  .arrowBtn {
+    width: 34px;
+    height: 36px;
+  }
+  .dotBtn {
+    width: 22px;
+    height: 36px;
+  }
+  .dotBtnCompact {
+    width: 14px;
+    height: 36px;
+  }
+  .pageTextBtn {
+    height: 34px;
+    padding: 0 10px;
+  }
+  .pageNumBtn {
+    min-width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .arrowBtn,
+  .pageTextBtn,
+  .pageNumBtn {
+    transition: none;
+  }
+}

@@ -1,0 +1,11 @@
+.desktopOnlyControl {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .desktopOnlyControl {
+    display: none;
+  }
+}

@@ -1,0 +1,423 @@
+/* One geometry contract for signed-in workspaces and public visitor surfaces. */
+.viewport,
+.catalogContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 0 solid var(--color-border);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.plainContent {
+  overflow: hidden;
+}
+
+.workspaceContent {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.workspaceContent:has([data-workspace-page-frame="conversation"]) {
+  margin-bottom: 0;
+}
+
+.workspaceContent:has([data-services-page]) {
+  scrollbar-width: none;
+}
+
+.workspaceContent:has([data-services-page])::-webkit-scrollbar {
+  display: none;
+}
+
+.visitorContent {
+  flex-basis: 0;
+  max-width: 100%;
+  padding: var(--golden-content-gap) var(--golden-content-padding) var(--golden-content-bottom-padding);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.subscriptionContent {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/*
+ * Route entrance: every segment change remounts the first content child, so it
+ * fades in from 6px below. `backwards` fill leaves no transform behind, so
+ * fixed-position descendants keep the viewport as their containing block.
+ */
+.workspaceContent > *,
+.visitorContent > * {
+  animation: consumer-route-in 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes consumer-route-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspaceContent > *,
+  .visitorContent > * {
+    animation: none;
+  }
+}
+
+.skipLink {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px;
+  border-radius: var(--surface-radius-md, 8px);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  transform: translateY(0);
+}
+
+.desktopSidebar {
+  width: var(--golden-sidebar-width);
+  min-width: var(--golden-sidebar-width);
+  min-height: 0;
+}
+
+.mobileAccountMenuItem {
+  min-height: 44px;
+}
+
+.workspaceTopBar {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--golden-topbar-height);
+  padding: 0 var(--workspace-stage-pad-inline, var(--golden-content-padding));
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+}
+
+.workspaceTopBar[data-has-actions="false"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.workspaceTopBar[data-has-actions="false"] .workspaceTools {
+  grid-column: 2;
+}
+
+.workspaceTopBarTitle {
+  grid-column: 1;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerActions {
+  grid-column: 2;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.headerActions::-webkit-scrollbar {
+  display: none;
+}
+
+.workspaceTools {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-width: 0;
+}
+
+.workspaceTopBar :is(button, a) {
+  min-width: 44px;
+  min-height: 32px;
+}
+
+.workspaceTopBar [data-service-toolbar] :is(button, a) {
+  position: relative;
+  height: 32px;
+  min-height: 32px;
+  padding-inline: 6px;
+  border-radius: var(--surface-radius-md, 8px);
+  font-size: 13px;
+}
+
+.workspaceTopBar [data-service-toolbar] :is(button, a)::after {
+  position: absolute;
+  inset: -7px -1px;
+  content: "";
+}
+
+.visitorTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+  width: 100%;
+  height: var(--golden-topbar-height);
+  min-height: var(--golden-topbar-height);
+  padding: 0 var(--workspace-stage-pad-inline, var(--golden-content-padding));
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+}
+
+.visitorTopBar :is(a, button) {
+  min-height: 44px;
+}
+
+.catalogContainer {
+  justify-content: center;
+  margin: auto;
+  padding: 12px 14px;
+}
+
+.catalogCard {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.catalogContent {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.catalogContent::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .workspaceTopBar {
+    height: var(--golden-topbar-height);
+    min-height: var(--golden-topbar-height);
+    padding-block: 4px;
+  }
+
+  .workspaceTools {
+    flex-wrap: nowrap;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .catalogContainer {
+    padding: 16px 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .viewport,
+  .catalogContainer {
+    align-items: center;
+    justify-content: center;
+    padding: var(--golden-vertical-gutter) var(--golden-outer-gutter);
+  }
+
+  .card {
+    flex: none;
+    flex-direction: row;
+    width: 100%;
+    max-width: var(--golden-shell-max-width);
+    height: var(--golden-shell-height);
+    margin-inline: auto;
+    border-width: 1px;
+    border-radius: var(--surface-radius-lg, 12px);
+    box-shadow: 0 24px 56px -20px var(--consumer-shell-frame-shadow);
+    backdrop-filter: blur(24px);
+  }
+
+  .workspaceContent {
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .workspaceContent:has([data-workspace-page]):not(:has([data-allow-content-scroll="true"])):not(:has([data-workspace-page][class*="contentScroll"])) {
+    overflow-y: hidden;
+  }
+
+  .workspaceTopBar {
+    box-sizing: border-box;
+    height: var(--golden-topbar-height);
+    min-height: var(--golden-topbar-height);
+    padding-block: 0;
+  }
+
+  .workspaceTopBar .headerActions {
+    display: flex;
+    align-items: center;
+  }
+
+  .workspaceTopBar .headerActions > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .workspaceTopBar :is(.headerActions, .workspaceTools) :is(button, a) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    min-height: 30px;
+    min-width: 0;
+    border-radius: var(--surface-radius-md, 8px);
+    line-height: 1;
+  }
+
+  .workspaceTopBar [data-service-toolbar] :is(button, a) {
+    height: 30px;
+    min-height: 30px;
+    border-radius: var(--surface-radius-md, 8px);
+  }
+
+  .workspaceTopBar .workspaceTools :global(.ant-btn-icon-only),
+  .workspaceTopBar .workspaceTools button[aria-haspopup="dialog"] {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    border-radius: var(--surface-radius-md, 8px);
+  }
+
+  .visitorContent {
+    padding: var(--golden-content-gap) var(--golden-content-padding) 24px;
+  }
+
+  .catalogCard {
+    flex: none;
+    align-self: center;
+    width: 100%;
+    max-width: var(--golden-shell-max-width);
+    height: var(--golden-shell-height);
+  }
+}
+
+@media (max-width: 639px) {
+  .workspaceTopBar {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: var(--workspace-stage-pad-inline, 8px);
+  }
+
+  .workspaceTopBar[data-has-actions="false"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .workspaceTopBarTitle {
+    font-size: 15px;
+  }
+
+  .workspaceTools {
+    gap: 5px;
+  }
+
+  .workspaceTopBar :is(.headerActions, .workspaceTools) :is(button, a) {
+    height: 30px;
+    min-height: 30px;
+    min-width: 0;
+    font-size: 12px;
+    padding-inline: 8px;
+    border-radius: var(--surface-radius-md, 8px);
+    line-height: 1;
+  }
+
+  .workspaceTopBar .workspaceTools :global(.ant-btn-icon-only),
+  .workspaceTopBar .workspaceTools button[aria-haspopup="dialog"] {
+    width: 30px;
+    min-width: 30px;
+    padding: 0;
+  }
+}
+
+/* Dark mode mobile bottom Dock: obsidian-emerald translucent active capsule (zero glaring white bricks). */
+:global(html[data-commerce-theme="dark"]) .viewport nav[aria-label="工作台快捷导航"],
+:global(html[data-submate-theme="dark"]) .viewport nav[aria-label="工作台快捷导航"] {
+  --commerce-navigation-active: var(--submate-signal-soft, rgba(16, 185, 129, 0.14));
+  --commerce-on-accent: var(--tone-hex-34d399);
+}
+
+:global(html[data-commerce-theme="dark"]) .viewport nav[aria-label="工作台快捷导航"] [aria-current="page"],
+:global(html[data-submate-theme="dark"]) .viewport nav[aria-label="工作台快捷导航"] [aria-current="page"] {
+  color: var(--tone-hex-34d399);
+}
+
+:global(html[data-commerce-theme="dark"]) .viewport nav[aria-label="工作台快捷导航"] [aria-current="page"] > span:first-child,
+:global(html[data-submate-theme="dark"]) .viewport nav[aria-label="工作台快捷导航"] [aria-current="page"] > span:first-child {
+  box-sizing: border-box;
+  background: var(--submate-signal-soft, rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(var(--tone-rgb-34d399), 0.34);
+}

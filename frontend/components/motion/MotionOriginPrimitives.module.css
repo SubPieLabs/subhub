@@ -1,0 +1,134 @@
+/* MotionStepTray, MotionOriginMorph, MotionOriginPopover & MotionPriceFlow */
+.stepTrayOuter {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  width: 100%;
+}
+
+.stepTrayMeasure {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.stepTrayPanel {
+  min-width: 0;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.originMorphWrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.originTriggerHost,
+.originExpandedHost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.originShellClosed {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--submate-border-l1, var(--color-border));
+  background: var(--submate-surface-l2, var(--color-bg-alt));
+  pointer-events: none;
+}
+
+.originShellOpen {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--surface-pill-active-border, var(--color-ink));
+  background: var(--surface-s2-bg, var(--submate-surface-control));
+  pointer-events: none;
+}
+
+.originShellOpen[data-surface="s3"],
+.originShellOpen[data-surface="s4"] {
+  background: var(--submate-surface-l3, var(--surface-s4-bg));
+  box-shadow: var(--surface-s3-specular, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+}
+
+.originForeground,
+.originForegroundOpen {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.infoTriggerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--motion-ease-out), background-color var(--motion-fast) var(--motion-ease-out);
+}
+
+.infoTriggerBtn:hover {
+  color: var(--color-ink);
+  background: var(--submate-surface-active, rgba(128, 128, 128, 0.14));
+}
+
+.originPopoverRoot :global(.ant-popover-inner) {
+  background: var(--submate-surface-l3, var(--surface-s4-bg)) !important;
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  box-shadow: var(--surface-s3-specular), 0 14px 32px -10px rgba(var(--tone-rgb-000000), 0.35) !important;
+  padding: 8px 10px !important;
+  border-radius: 9px !important;
+  animation: prismOriginPopIn var(--motion-fast) var(--motion-ease-out) both;
+}
+
+.originPopoverRoot :global(.ant-popover-arrow) {
+  display: none;
+}
+
+@keyframes prismOriginPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 3px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.originPopoverBody {
+  max-width: 276px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.priceFlow {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceAffix {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infoTriggerBtn {
+    transition: none !important;
+  }
+  .originPopoverRoot :global(.ant-popover-inner) {
+    animation: none !important;
+  }
+}

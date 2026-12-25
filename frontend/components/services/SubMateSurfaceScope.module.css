@@ -1,0 +1,93 @@
+.surface {
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+:global(html[data-prism-theme]:not([data-commerce-theme="dark"]):not([data-submate-theme="dark"])) .surface {
+  --submate-surface-l0: var(--tone-hex-f3f4f6);
+  --submate-surface-l1: var(--tone-hex-ffffff);
+  --submate-surface-l2: var(--tone-hex-ebedf0);
+  --submate-surface-l3: var(--tone-hex-ffffff);
+  --submate-border-l1: var(--tone-hex-e2e5e9);
+  --submate-border-l2: var(--tone-hex-dfe3e8);
+  --submate-border-l3: var(--tone-hex-d8dde4);
+  --color-ink: var(--tone-hex-202124);
+  --color-ink-muted: var(--tone-hex-475569);
+  --color-surface: var(--tone-hex-ffffff);
+  --color-bg: var(--tone-hex-f3f4f6);
+  --color-bg-alt: var(--tone-hex-ebedf0);
+  --color-border: var(--tone-hex-e2e5e9);
+  --color-primary: var(--tone-hex-202124);
+  --color-success: var(--tone-hex-15803d);
+  --color-warning: var(--tone-hex-b45309);
+  --color-danger: var(--tone-hex-b91c1c);
+  --subscription-surface: var(--color-surface);
+  --subscription-border: var(--color-border);
+  --subscription-text: var(--color-ink);
+  --subscription-muted: var(--color-ink-muted);
+}
+
+:global(html[data-commerce-theme="dark"]) .surface,
+:global(html[data-submate-theme="dark"]) .surface {
+  --submate-surface-l0: var(--tone-hex-07080a);
+  --submate-surface-l1: var(--tone-hex-0f1115);
+  --submate-surface-l2: var(--tone-hex-15181e);
+  --submate-surface-l3: var(--tone-hex-14171c);
+  --submate-border-l1: var(--tone-hex-22262f);
+  --submate-border-l2: var(--tone-hex-1c2028);
+  --submate-border-l3: var(--tone-hex-2c313d);
+  --color-ink: var(--tone-hex-f3f4f6);
+  --color-ink-muted: var(--tone-hex-8f96a3);
+  --color-surface: var(--tone-hex-0f1115);
+  --color-bg: var(--tone-hex-07080a);
+  --color-bg-alt: var(--tone-hex-15181e);
+  --color-border: var(--tone-hex-22262f);
+  --color-primary: var(--tone-hex-10b981);
+  --commerce-on-accent: var(--tone-hex-04120d);
+  --color-success: var(--tone-hex-34d399);
+  --color-warning: var(--tone-hex-fbbf24);
+  --color-danger: var(--tone-hex-fb7185);
+}
+
+.fullHeight {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.levelL0 {
+  background: var(--submate-surface-l0, var(--color-bg));
+}
+
+.levelL1 {
+  background: var(--submate-surface-l1, var(--color-surface));
+}
+
+/* Monochrome architectural micro-badges aligned with SubMate landing style */
+.surface :global(.ant-tag:not([class*="ant-tag-"])) {
+  border-radius: var(--surface-radius-xs, 4px);
+  background: transparent;
+  border-color: var(--submate-border-l1, var(--color-border));
+  color: var(--color-ink-muted);
+}
+
+/* Unified SubMate GPU-only micro-motion (transform + opacity only, reduced-motion safe). */
+.surface :global(.ant-btn),
+.surface :global([data-submate-interactive="true"]) {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface :global(.ant-btn:not(:disabled):active),
+.surface :global([data-submate-interactive="true"]:active) {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface :global(.ant-btn),
+  .surface :global([data-submate-interactive="true"]) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

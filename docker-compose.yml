@@ -1,0 +1,46 @@
+services:
+  subhub:
+    build: .
+    container_name: subhub-oss
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 512m
+    ports:
+      - "8080:8080"
+    volumes:
+      # Named volume inherits container /data ownership (10001:10001) on Linux hosts.
+      - subhub_data:/data
+    environment:
+      SUBHUB_DB_PATH: /data/subhub.db
+      SUBHUB_COOKIE_SECURE: auto
+      SUBHUB_TRUST_PROXY_HEADERS: "false"
+      SUBHUB_REMINDER_INTERVAL_SECONDS: "3600"
+      SUBHUB_TIMEZONE: Asia/Shanghai
+      # Optional integrations — uncomment or use an `.env` file:
+      # SUBHUB_SECRET_KEY: ""
+      # SUBHUB_PUBLIC_ORIGIN: "https://subhub.example.com"
+      # SUBHUB_SMTP_HOST: ""
+      # SUBHUB_SMTP_PORT: "587"
+      # SUBHUB_SMTP_USER: ""
+      # SUBHUB_SMTP_PASSWORD: ""
+      # SUBHUB_SMTP_FROM: ""
+      # SUBHUB_TELEGRAM_BOT_TOKEN: ""
+      # SUBHUB_AI_BASE_URL: "http://host.docker.internal:11434/v1"
+      # SUBHUB_AI_API_KEY: ""
+      # SUBHUB_AI_MODEL: ""
+      # SUBHUB_VISION_BASE_URL: ""
+      # SUBHUB_VISION_API_KEY: ""
+      # SUBHUB_VISION_MODEL: ""
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  subhub_data:

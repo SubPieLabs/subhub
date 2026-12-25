@@ -1,0 +1,94 @@
+/* S3 Translucent Lift & Recess Choreography */
+.collection {
+  min-width: 0;
+}
+
+.item {
+  position: relative;
+  min-width: 0;
+  will-change: transform;
+}
+
+/* Source slot turns into a tactile dashed recess while the card floats in the portaled DragOverlay */
+.itemRecess {
+  opacity: 0.28;
+  border-radius: 10px;
+  outline: 1px dashed var(--color-ink-muted, #71717a);
+  outline-offset: -1px;
+}
+
+/* Body-portaled S3 Frosted Lift Vessel (zero 3D tilt, crisp CJK text, zero dark white-flash) */
+.overlayVessel {
+  border-radius: 8px;
+  background: var(--surface-s3-bg, var(--color-surface));
+  backdrop-filter: var(--surface-s3-backdrop, saturate(160%) blur(14px));
+  -webkit-backdrop-filter: var(--surface-s3-backdrop, saturate(160%) blur(14px));
+  box-shadow:
+    var(--surface-s3-specular, inset 0 1px 0 rgba(255, 255, 255, 0.08)),
+    0 18px 38px -12px rgba(var(--tone-rgb-000000), 0.42),
+    0 0 0 1px var(--surface-pill-active-border, rgba(128, 128, 128, 0.28));
+  transform: scale(1.015);
+  cursor: grabbing;
+  pointer-events: none;
+}
+
+.dragHandle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-ink-subtle, #71717a);
+  cursor: grab;
+  touch-action: none;
+  flex-shrink: 0;
+  transition:
+    color var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out),
+    transform var(--motion-exit) var(--motion-ease-out);
+}
+
+.dragHandle:hover {
+  color: var(--color-ink, #18181b);
+  background: var(--submate-surface-active, rgba(128, 128, 128, 0.14));
+  border-color: var(--submate-border-l1, rgba(128, 128, 128, 0.22));
+}
+
+.dragHandle:focus-visible {
+  outline: 2px solid var(--submate-signal-ring, currentColor);
+  outline-offset: 1px;
+  color: var(--color-ink, #18181b);
+}
+
+.dragHandle:active:not(:disabled) {
+  cursor: grabbing;
+  transform: scale(0.94);
+}
+
+.dragHandleDisabled,
+.dragHandle:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  touch-action: auto;
+  pointer-events: auto;
+}
+.dragHandle:disabled:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-ink-subtle, #71717a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .dragHandle {
+    transition: none !important;
+  }
+  .overlayVessel {
+    transform: none !important;
+  }
+}

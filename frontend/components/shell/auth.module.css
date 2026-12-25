@@ -1,0 +1,88 @@
+.page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 20px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.topControls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.card {
+  width: min(400px, 100%);
+  padding: 28px 26px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  background: var(--submate-surface-l1, var(--color-surface));
+  box-shadow: var(--submate-shadow-l3, 0 18px 40px -18px rgba(0, 0, 0, 0.28));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.footnote {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--submate-border-l2, var(--color-border));
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  text-align: center;
+}

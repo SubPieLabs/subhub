@@ -1,0 +1,249 @@
+/* S1–S4 Surface Material Vessels & Dual-Layer Magnetic Primitives */
+.surfaceVessel[data-surface-tier="s1-solid"] {
+  background: var(--surface-s1-bg, var(--color-surface));
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  border-radius: 10px;
+}
+
+.surfaceVessel[data-surface-tier="s2-ticket"] {
+  background: var(--surface-s2-bg, var(--color-surface));
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  border-radius: 10px;
+}
+
+.surfaceVessel[data-surface-tier="s3-translucent-deck"] {
+  background: var(--submate-surface-l1, var(--surface-s3-bg));
+  box-shadow: var(--surface-s3-specular, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  border-radius: 11px;
+}
+
+.surfaceVessel[data-surface-tier="s4-intent-lens"] {
+  background: var(--submate-surface-l3, var(--surface-s4-bg));
+  box-shadow: var(--surface-s3-specular, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  border-radius: 10px;
+}
+
+/* Dual-layer Magnetic GlideTrack */
+.glideTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  background: var(--submate-surface-l2, var(--color-bg-alt));
+  max-width: 100%;
+}
+
+.glideBtn {
+  position: relative;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--motion-fast) var(--motion-ease-out);
+}
+
+.glideTrack[data-size="xs"] .glideBtn {
+  height: 23px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.glideBtn:hover:not(:disabled) {
+  color: var(--color-ink);
+}
+
+.glideBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.glideBtnActive {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.glideHoverGhost {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: rgba(var(--tone-rgb-808080), 0.09);
+  pointer-events: none;
+}
+
+/* De-weighted graphite/bordered active surface: NEVER solid white/black like primary CTA */
+.glideIndicator {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--surface-pill-active-bg, var(--submate-surface-control));
+  border: 1px solid var(--submate-border-l1, var(--color-border));
+  box-shadow: 0 1px 2px rgba(var(--tone-rgb-0f172a), 0.05);
+  pointer-events: none;
+}
+
+:global(html[data-commerce-theme="dark"]) .glideIndicator {
+  background: var(--tone-hex-27272a);
+  border-color: rgba(var(--tone-rgb-ffffff), 0.18);
+  box-shadow: inset 0 1px 0 rgba(var(--tone-rgb-ffffff), 0.06);
+}
+
+.glideLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.glideBadge {
+  padding: 0 5px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--submate-surface-active, rgba(128, 128, 128, 0.14));
+  color: var(--color-ink);
+}
+
+/* MotionDisclosure (0fr->1fr + synchronized inner -5px -> 0 slide) */
+.branchStepOuter {
+  overflow: clip;
+  min-width: 0;
+}
+
+.branchCollapseGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: clip;
+  transition: grid-template-rows var(--motion-base) var(--motion-ease-out);
+}
+
+.branchCollapseGrid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.branchCollapseClip {
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+}
+
+.branchCollapseBody {
+  opacity: 0;
+  transform: translate3d(0, -5px, 0);
+  transition:
+    opacity var(--motion-fast) var(--motion-ease-out),
+    transform var(--motion-base) var(--motion-ease-out);
+}
+
+.branchCollapseGrid[data-open="true"] .branchCollapseBody {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Locked-width deterministic action morph (0.00px horizontal shift) */
+.actionMorph {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  overflow: clip;
+  vertical-align: middle;
+}
+
+.actionCellIdle,
+.actionCellActive {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition:
+    opacity var(--motion-fast) var(--motion-ease-out),
+    transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.actionMorph[data-active="false"] .actionCellIdle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.actionMorph[data-active="false"] .actionCellActive {
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  pointer-events: none;
+}
+
+.actionMorph[data-active="true"] .actionCellIdle {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  pointer-events: none;
+}
+
+.actionMorph[data-active="true"] .actionCellActive {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Progress bar */
+.progressTrack {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--submate-border-l2, var(--color-border-light));
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  will-change: transform;
+  background: var(--submate-signal, var(--color-primary));
+}
+
+.progressFill[data-tone="active"],
+.progressFill[data-tone="success"] {
+  background: var(--color-success, #10b981);
+}
+
+.progressFill[data-tone="warning"] {
+  background: var(--color-warning, #b45309);
+}
+
+.progressFill[data-tone="danger"] {
+  background: var(--color-danger, #dc2626);
+}
+
+.progressFill[data-tone="neutral"] {
+  background: var(--color-ink-muted, #71717a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glideBtn,
+  .branchCollapseGrid,
+  .branchCollapseBody,
+  .actionCellIdle,
+  .actionCellActive {
+    transition: none !important;
+  }
+}

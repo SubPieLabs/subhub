@@ -1,0 +1,270 @@
+/* Shared global motion & overlay transition rules extracted from CSS Modules for strict pure-selector builds. */
+
+/* AppDialog archetype-specific motion families: Zoom (default), Ticket (Origin Morph), Form (Detent Settle), Ledger (Silent Fade), Split (Workbench Emerge) */
+.prism-dialog-zoom-enter,
+.prism-dialog-zoom-appear,
+.prism-dialog-ticket-enter,
+.prism-dialog-ticket-appear,
+.prism-dialog-form-enter,
+.prism-dialog-form-appear,
+.prism-dialog-ledger-enter,
+.prism-dialog-ledger-appear,
+.prism-dialog-split-enter,
+.prism-dialog-split-appear {
+  opacity: 0;
+  animation-duration: var(--ant-motion-duration-mid, 180ms);
+  animation-timing-function: var(--ant-motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-fill-mode: both;
+  animation-play-state: paused;
+  user-select: none;
+}
+
+.prism-dialog-ticket-enter,
+.prism-dialog-ticket-appear { animation-duration: 200ms; }
+.prism-dialog-form-enter,
+.prism-dialog-form-appear { animation-duration: 160ms; }
+.prism-dialog-ledger-enter,
+.prism-dialog-ledger-appear { animation-duration: 130ms; }
+.prism-dialog-split-enter,
+.prism-dialog-split-appear { animation-duration: 190ms; }
+
+.prism-dialog-zoom-enter-prepare,
+.prism-dialog-zoom-appear-prepare,
+.prism-dialog-ticket-enter-prepare,
+.prism-dialog-ticket-appear-prepare,
+.prism-dialog-form-enter-prepare,
+.prism-dialog-form-appear-prepare,
+.prism-dialog-ledger-enter-prepare,
+.prism-dialog-ledger-appear-prepare,
+.prism-dialog-split-enter-prepare,
+.prism-dialog-split-appear-prepare {
+  transform: none !important;
+  animation: none !important;
+}
+
+.prism-dialog-zoom-enter.prism-dialog-zoom-enter-active,
+.prism-dialog-zoom-appear.prism-dialog-zoom-appear-active {
+  animation-name: prismDialogZoomIn;
+  animation-play-state: running;
+}
+.prism-dialog-ticket-enter.prism-dialog-ticket-enter-active,
+.prism-dialog-ticket-appear.prism-dialog-ticket-appear-active {
+  animation-name: prismDialogTicketIn;
+  animation-play-state: running;
+}
+.prism-dialog-form-enter.prism-dialog-form-enter-active,
+.prism-dialog-form-appear.prism-dialog-form-appear-active {
+  animation-name: prismDialogFormIn;
+  animation-play-state: running;
+}
+.prism-dialog-ledger-enter.prism-dialog-ledger-enter-active,
+.prism-dialog-ledger-appear.prism-dialog-ledger-appear-active {
+  animation-name: prismDialogLedgerIn;
+  animation-play-state: running;
+}
+.prism-dialog-split-enter.prism-dialog-split-enter-active,
+.prism-dialog-split-appear.prism-dialog-split-appear-active {
+  animation-name: prismDialogSplitIn;
+  animation-play-state: running;
+}
+
+.prism-dialog-zoom-leave,
+.prism-dialog-ticket-leave,
+.prism-dialog-form-leave,
+.prism-dialog-ledger-leave,
+.prism-dialog-split-leave {
+  animation-duration: 110ms;
+  animation-timing-function: var(--ant-motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-fill-mode: both;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+
+.prism-dialog-ledger-leave { animation-duration: 90ms; }
+
+.prism-dialog-zoom-leave.prism-dialog-zoom-leave-active,
+.prism-dialog-ticket-leave.prism-dialog-ticket-leave-active,
+.prism-dialog-split-leave.prism-dialog-split-leave-active {
+  animation-name: prismDialogZoomOut;
+  animation-play-state: running;
+  pointer-events: none;
+}
+.prism-dialog-form-leave.prism-dialog-form-leave-active {
+  animation-name: prismDialogFormOut;
+  animation-play-state: running;
+  pointer-events: none;
+}
+.prism-dialog-ledger-leave.prism-dialog-ledger-leave-active {
+  animation-name: prismDialogLedgerOut;
+  animation-play-state: running;
+  pointer-events: none;
+}
+
+/* Independent mask fade: 180ms enter / 110ms exit */
+.prism-dialog-mask-enter,
+.prism-dialog-mask-appear {
+  opacity: 0;
+  animation-duration: var(--ant-motion-duration-mid, 180ms);
+  animation-timing-function: var(--ant-motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.prism-dialog-mask-enter.prism-dialog-mask-enter-active,
+.prism-dialog-mask-appear.prism-dialog-mask-appear-active {
+  animation-name: prismDialogMaskIn;
+  animation-play-state: running;
+}
+
+.prism-dialog-mask-leave {
+  animation-duration: 110ms;
+  animation-timing-function: var(--ant-motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.prism-dialog-mask-leave.prism-dialog-mask-leave-active {
+  animation-name: prismDialogMaskOut;
+  animation-play-state: running;
+}
+
+@keyframes prismDialogZoomIn {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes prismDialogZoomOut {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes prismDialogTicketIn {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.94); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes prismDialogFormIn {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes prismDialogFormOut {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, 4px, 0) scale(0.985); }
+}
+
+@keyframes prismDialogLedgerIn {
+  0% { opacity: 0; transform: scale(0.992); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes prismDialogLedgerOut {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.992); }
+}
+
+@keyframes prismDialogSplitIn {
+  0% { opacity: 0; transform: scale(0.975); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes prismDialogMaskIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes prismDialogMaskOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+[data-dialog-state="open"]:has(~ [data-dialog-state="open"]) .ant-modal-wrap,
+body > div:has(> [data-dialog-state="open"]):has(~ div > [data-dialog-state="open"]) .ant-modal-wrap {
+  transform: scale(0.97);
+  filter: brightness(0.9);
+}
+
+/* WorkspaceNotificationCenter popover panel motion */
+.prism-notify-pop-enter,
+.prism-notify-pop-appear {
+  opacity: 0;
+  animation-duration: 140ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.prism-notify-pop-enter-prepare,
+.prism-notify-pop-appear-prepare {
+  transform: none !important;
+  animation: none !important;
+}
+
+.prism-notify-pop-enter.prism-notify-pop-enter-active,
+.prism-notify-pop-appear.prism-notify-pop-appear-active {
+  animation-name: prismNotifyPanelIn;
+  animation-play-state: running;
+}
+
+.prism-notify-pop-leave {
+  animation-duration: 95ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+
+.prism-notify-pop-leave.prism-notify-pop-leave-active {
+  animation-name: prismNotifyPanelOut;
+  animation-play-state: running;
+  pointer-events: none;
+}
+
+@keyframes prismNotifyPanelIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes prismNotifyPanelOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-dialog-zoom-enter,
+  .prism-dialog-zoom-appear,
+  .prism-dialog-zoom-leave,
+  .prism-dialog-ticket-enter,
+  .prism-dialog-ticket-appear,
+  .prism-dialog-ticket-leave,
+  .prism-dialog-form-enter,
+  .prism-dialog-form-appear,
+  .prism-dialog-form-leave,
+  .prism-dialog-ledger-enter,
+  .prism-dialog-ledger-appear,
+  .prism-dialog-ledger-leave,
+  .prism-dialog-split-enter,
+  .prism-dialog-split-appear,
+  .prism-dialog-split-leave,
+  .prism-dialog-mask-enter,
+  .prism-dialog-mask-appear,
+  .prism-dialog-mask-leave,
+  .prism-notify-pop-enter,
+  .prism-notify-pop-appear,
+  .prism-notify-pop-leave {
+    animation: none !important;
+    transition: none !important;
+  }
+}
