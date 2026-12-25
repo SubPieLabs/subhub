@@ -11,6 +11,7 @@ import httpx
 import pytest
 
 from app.ai_client import openai_chat_completion
+from app.auth import auth_rate_limiter
 from app.config import Settings, reset_settings_cache
 from app.database import get_session_factory
 from app.models import UserNotificationPreference
@@ -84,6 +85,22 @@ async def test_login_rate_limit_and_null_byte_path_404(auth_client: httpx.AsyncC
     # Null byte in URL path must never cause HTTP 500
     r_nul = await auth_client.get("/foo%00bar")
     assert r_nul.status_code == 404
+
+    # Exhaust IP bucket (30/300s) and confirm new usernames do not allocate login:u: buckets
+    for i in range(19):
+        resp = await auth_client.post(
+            "/api/v1/auth/login",
+            json={"username": f"probe_{i % 3}", "password": "wrongpassword"},
+        )
+        assert resp.status_code in {401, 429}
+    before_keys = set(auth_rate_limiter._buckets.keys())
+    blocked = await auth_client.post(
+        "/api/v1/auth/login",
+        json={"username": "should_not_allocate_bucket", "password": "wrongpassword"},
+    )
+    assert blocked.status_code == 429
+    assert not any("should_not_allocate_bucket" in k for k in auth_rate_limiter._buckets.keys())
+    assert set(auth_rate_limiter._buckets.keys()) == before_keys
 
 
 async def test_import_non_finite_amounts_422_and_max_entries_cap(

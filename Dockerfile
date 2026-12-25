@@ -4,9 +4,8 @@
 FROM node:22-alpine AS web-builder
 WORKDIR /web
 
-COPY frontend/package.json frontend/package-lock.json* ./
-# Once frontend/package-lock.json is generated in a connected environment, switch to `npm ci`.
-RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
 COPY frontend/ ./
 ENV NEXT_EXPORT=1

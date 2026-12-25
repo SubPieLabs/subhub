@@ -125,13 +125,18 @@ async def login(
     norm_user = body.username.lower()
 
     ok_ip, retry_ip = auth_rate_limiter.check(f"login:ip:{client_ip}", limit=30, window_seconds=300)
-    ok_pair, retry_pair = auth_rate_limiter.check(f"login:u:{client_ip}:{norm_user}", limit=10, window_seconds=300)
-    if not ok_ip or not ok_pair:
-        retry_after = max(retry_ip, retry_pair, 1)
+    if not ok_ip:
         raise HTTPException(
             status_code=429,
             detail="登录尝试过于频繁，请稍后再试",
-            headers={"Retry-After": str(retry_after), "Cache-Control": "no-store, private"},
+            headers={"Retry-After": str(max(retry_ip, 1)), "Cache-Control": "no-store, private"},
+        )
+    ok_pair, retry_pair = auth_rate_limiter.check(f"login:u:{client_ip}:{norm_user}", limit=10, window_seconds=300)
+    if not ok_pair:
+        raise HTTPException(
+            status_code=429,
+            detail="登录尝试过于频繁，请稍后再试",
+            headers={"Retry-After": str(max(retry_pair, 1)), "Cache-Control": "no-store, private"},
         )
 
     user = await session.scalar(select(User).where(User.username == norm_user))

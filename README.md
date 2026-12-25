@@ -52,8 +52,6 @@ Data is persisted in the named Docker volume `subhub_data` (owned by non-root UI
 
 Health check endpoint: `GET /healthz` → `{"status":"ok","service":"subhub-oss"}`.
 
-> **Note for reproducible builds**: generate and commit `frontend/package-lock.json` via `cd frontend && npm install --package-lock-only` in an environment with npm registry access so Docker automatically switches from `npm install` to `npm ci`.
-
 ---
 
 ## Local Development / 本地开发
